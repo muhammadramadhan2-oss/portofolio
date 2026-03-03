@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Basyair Ramadhan | Data-Driven Marketing Strategist</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* --- PROFESSIONAL GRADIENT COLOR PALETTE --- */
+        :root {
+            --primary-gradient-start: #1E3A8A;
+            --primary-gradient-end: #3B82F6;
+            --accent-gradient-start: #D97706;
+            --accent-gradient-end: #F59E0B;
+            --neutral-light: #F8FAFC;
+            --neutral-dark: #1F2937;
+            --neutral-gray: #6B7280;
+            --success: #10B981;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            color: var(--neutral-dark); 
+            background-color: var(--neutral-light); 
+            overflow-x: hidden; 
+        }
+        .font-display { font-family: 'Outfit', sans-serif; font-weight: 600; }
+        .font-heading { font-family: 'Poppins', sans-serif; font-weight: 500; }
+
+        /* --- BACKGROUND --- */
+        .gradient-bg { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
+            height: 100vh; 
+            background: linear-gradient(135deg, 
+                rgba(30, 58, 138, 0.03) 0%, 
+                rgba(59, 130, 246, 0.03) 50%, 
+                rgba(217, 119, 6, 0.02) 100%);
+            z-index: -50; 
+        }
+
+        /* --- GLASS MORPHISM --- */
+        .glass-panel { 
+            background: rgba(255, 255, 255, 0.92); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.95); 
+            box-shadow: 0 8px 32px rgba(30, 58, 138, 0.08); 
+        }
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.9); 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .glass-card:hover { 
+            transform: translateY(-4px); 
+            box-shadow: 0 20px 40px rgba(30, 58, 138, 0.12); 
+        }
+
+        /* --- GRADIENT TEXT --- */
+        .text-gradient-blue {
+            background: linear-gradient(135deg, var(--primary-gradient-start) 0%, var(--primary-gradient-end) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, var(--accent-gradient-start) 0%, var(--accent-gradient-end) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* --- PROFILE FRAME --- */
+        .profile-frame {
+            position: relative;
+            border-radius: 24px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.9), 
+                rgba(255, 255, 255, 0.7));
+            padding: 12px; 
+            transition: transform 0.5s ease; 
+            z-index: 10;
+            box-shadow: 
+                0 0 0 1px rgba(255, 255, 255, 0.9),
+                0 20px 60px rgba(30, 58, 138, 0.15),
+                inset 0 0 0 1px rgba(245, 158, 11, 0.3);
+        }
+        .profile-frame:hover { transform: scale(1.03); }
+        .profile-frame::before { 
+            content: ''; 
+            position: absolute; 
+            inset: 0; 
+            z-index: -1; 
+            background: linear-gradient(135deg, 
+                var(--primary-gradient-start), 
+                var(--primary-gradient-end),
+                var(--accent-gradient-end)); 
+            border-radius: 24px;
+            opacity: 0.2;
+        }
+        .frame-content { 
+            width: 100%; 
+            height: 100%; 
+            background: white; 
+            border-radius: 18px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- PROFILE IMAGE --- */
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: transform 0.5s ease;
+        }
+
+        .profile-img-container {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, 
+                rgba(30, 58, 138, 0.1), 
+                rgba(217, 119, 6, 0.1));
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.15);
+        }
+
+        .profile-img-container::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(135deg, 
+                var(--primary-gradient-start), 
+                var(--primary-gradient-end),
+                var(--accent-gradient-end));
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.2;
+        }
+
+        .profile-img-container:hover .profile-img {
+            transform: scale(1.05);
+        }
+
+        /* --- ORBIT ANIMATION --- */
+        .orbit-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px;
+            height: 160px;
+            z-index: 5;
+            pointer-events: none;
+        }
+        .orbit-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px dashed rgba(59, 130, 246, 0.3);
+            border-radius: 50%;
+            animation: orbit 20s linear infinite;
+        }
+        .orbit-badge {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, 
+                var(--primary-gradient-start), 
+                var(--primary-gradient-end));
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .orbit-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #10B981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes orbit {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* --- GALLERY --- */
+        .gallery-slider {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #F8FAFC, #F1F5F9);
+        }
+        .slides-container {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+        }
+        .slide {
+            flex: 0 0 100%;
+            height: 100%;
+            position: relative;
+        }
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: white;
+            padding: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .slide-image:hover {
+            transform: scale(1.02);
+        }
+        .slide-number {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: linear-gradient(135deg, 
+                var(--primary-gradient-start), 
+                var(--primary-gradient-end));
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        /* --- LIGHTBOX --- */
+        .lightbox-overlay { 
+            position: fixed; 
+            inset: 0; 
+            z-index: 200; 
+            background: rgba(15, 23, 42, 0.95); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            opacity: 0; 
+            pointer-events: none; 
+            transition: opacity 0.3s; 
+        }
+        .lightbox-overlay.active { 
+            opacity: 1; 
+            pointer-events: auto; 
+        }
+        .lightbox-img { 
+            max-height: 85vh; 
+            max-width: 90vw; 
+            border-radius: 12px; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+        }
+        .lightbox-img.zoomed {
+            cursor: zoom-out;
+            transform: scale(1.5);
+        }
+
+        /* --- NAVBAR --- */
+        .navbar-link {
+            position: relative;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--neutral-gray);
+        }
+        .navbar-link:hover {
+            background: rgba(30, 58, 138, 0.08);
+            color: var(--primary-gradient-start);
+        }
+        .navbar-link.active {
+            background: linear-gradient(135deg, 
+                var(--primary-gradient-start), 
+                var(--primary-gradient-end));
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+
+        /* --- SKILL BARS --- */
+        .skill-bar-bg {
+            width: 100%;
+            height: 8px;
+            background-color: rgba(30, 58, 138, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, 
+                var(--primary-gradient-start), 
+                var(--primary-gradient-end));
+            transform-origin: left;
+            animation: fillSkillBar 1.5s ease-out forwards;
+        }
+        @keyframes fillSkillBar {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+
+        /* --- UTILITIES --- */
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(30, 58, 138, 0.12);
+        }
+        .btn-gradient-blue {
+            background: linear-gradient(135deg, 
+                var(--primary-gradient-start), 
+                var(--primary-gradient-end));
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-gradient-blue:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
+        }
+        
+        /* Modal Tabs */
+        .modal-tab {
+            padding: 16px 24px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+            color: #6B7280;
+        }
+        .modal-tab:hover {
+            color: #1E3A8A;
+            background: rgba(30, 58, 138, 0.05);
+        }
+        .modal-tab.active {
+            color: #1E3A8A;
+            border-bottom-color: #3B82F6;
+            font-weight: 600;
+            background: rgba(30, 58, 138, 0.08);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox-overlay" onclick="closeLightbox(event)">
+        <img id="lightbox-img" class="lightbox-img" src="" alt="Full View" onclick="toggleZoom(event)">
+        <button class="absolute top-6 right-6 p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition" onclick="closeLightbox(event)">
+            <i data-lucide="x" class="w-6 h-6 text-white"></i>
+        </button>
+    </div>
+
+    <!-- BACKGROUND -->
+    <div class="gradient-bg"></div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 w-full z-50 p-4 transition-all duration-300 bg-white/80 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto glass-panel rounded-2xl px-6 py-3 flex justify-between items-center">
+            <a href="#home" class="font-display text-xl flex items-center gap-3 hover:opacity-80 transition">
+                <div class="w-10 h-10 rounded-xl btn-gradient-blue flex items-center justify-center text-white font-bold shadow-lg">
+                    B
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-gradient-blue font-bold">Basyair</span>
+                    <span class="text-xs text-gray-500 font-medium">Data-Driven Marketing Strategist</span>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-1">
+                <a href="#home" class="navbar-link" data-nav="home">
+                    <i data-lucide="home" class="w-4 h-4 mr-2"></i> Home
+                </a>
+                <a href="#about" class="navbar-link" data-nav="about">
+                    <i data-lucide="user" class="w-4 h-4 mr-2"></i> About
+                </a>
+                <a href="#tools" class="navbar-link" data-nav="tools">
+                    <i data-lucide="tool" class="w-4 h-4 mr-2"></i> Tools
+                </a>
+                <a href="#case-studies" class="navbar-link active" data-nav="case-studies">
+                    <i data-lucide="folder-open" class="w-4 h-4 mr-2"></i> Case Studies
+                </a>
+                <a href="#achievements" class="navbar-link" data-nav="achievements">
+                    <i data-lucide="trophy" class="w-4 h-4 mr-2"></i> Achievements
+                </a>
+                <a href="#certificates" class="navbar-link" data-nav="certificates">
+                    <i data-lucide="certificate" class="w-4 h-4 mr-2"></i> Certificates
+                </a>
+                <a href="#contact" class="navbar-link" data-nav="contact">
+                    <i data-lucide="mail" class="w-4 h-4 mr-2"></i> Contact
+                </a>
+            </div>
+
+            <button class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden absolute top-20 left-4 right-4 glass-panel rounded-2xl p-4 shadow-xl">
+            <div class="flex flex-col gap-2">
+                <a href="#home" class="flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50 transition" onclick="handleMobileNavClick('home')">
+                    <i data-lucide="home" class="w-4 h-4 text-blue-600"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#about" class="flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50 transition" onclick="handleMobileNavClick('about')">
+                    <i data-lucide="user" class="w-4 h-4 text-blue-600"></i>
+                    <span>About</span>
+                </a>
+                <a href="#tools" class="flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50 transition" onclick="handleMobileNavClick('tools')">
+                    <i data-lucide="tool" class="w-4 h-4 text-blue-600"></i>
+                    <span>Tools</span>
+                </a>
+                <a href="#case-studies" class="flex items-center gap-3 p-3 rounded-lg bg-gradient-to-r from-blue-50 to-blue-100 text-blue-700 font-medium" onclick="handleMobileNavClick('case-studies')">
+                    <i data-lucide="folder-open" class="w-4 h-4"></i>
+                    <span>Case Studies</span>
+                </a>
+                <a href="#achievements" class="flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50 transition" onclick="handleMobileNavClick('achievements')">
+                    <i data-lucide="trophy" class="w-4 h-4 text-blue-600"></i>
+                    <span>Achievements</span>
+                </a>
+                <a href="#certificates" class="flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50 transition" onclick="handleMobileNavClick('certificates')">
+                    <i data-lucide="certificate" class="w-4 h-4 text-blue-600"></i>
+                    <span>Certificates</span>
+                </a>
+                <a href="#contact" class="flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50 transition" onclick="handleMobileNavClick('contact')">
+                    <i data-lucide="mail" class="w-4 h-4 text-blue-600"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="pt-32 pb-20 flex flex-col justify-center items-center text-center px-6 relative scroll-mt-24">
+        
+        <!-- PROFILE WITH ORBIT ANIMATION -->
+        <div class="mb-8 relative">
+            <!-- Orbit Ring -->
+            <div class="orbit-container">
+                <div class="orbit-ring"></div>
+                <div class="orbit-badge">Available for projects</div>
+            </div>
+            
+            <!-- Profile Frame -->
+            <div class="w-72 h-72 profile-frame group">
+                <div class="frame-content">
+                    <div class="w-full h-full flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-40 h-40 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-50 to-amber-50 flex items-center justify-center overflow-hidden">
+                              <img src="WhatsApp Image 2025-05-01 at 09.50.50_67545b39.jpg" alt="Basyair Ramadhan" class="w-full h-full object-cover">
+                            </div>
+                            <p class="text-gradient-blue font-heading font-bold text-lg">Basyair</p>
+                            <p class="text-gray-600 text-sm">Data-Driven Marketing Strategist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Role Title -->
+        <h2 class="text-sm md:text-base font-medium tracking-wide mb-3 uppercase font-heading text-gradient-blue">
+            Data-Driven Marketing Strategist
+        </h2>
+        
+        <!-- Main Title -->
+        <h1 class="font-display text-5xl md:text-7xl mb-6 leading-tight">
+            <span class="text-gradient-blue">Muhammad</span> 
+            <span class="text-gradient-blue">Basyair</span> 
+            <span class="text-gradient-blue">Ramadhan</span>
+        </h1>
+
+        <!-- Description -->
+        <p class="max-w-2xl mx-auto text-gray-600 text-lg mb-12 leading-relaxed px-4">
+            Turning consumer insights into measurable business growth.<br>
+            Specialized in <span class="font-medium text-gradient-blue">data-driven strategies</span> with proven results.
+        </p>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-3 gap-6 max-w-xl mx-auto mb-10">
+            <div class="glass-card rounded-2xl p-6 text-center hover-lift">
+                <div class="text-3xl font-bold text-gradient-blue mb-2">10+</div>
+                <div class="text-sm text-gray-600 font-medium">Marketing Projects</div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 text-center hover-lift">
+                <div class="text-3xl font-bold text-gradient-blue mb-2">8</div>
+                <div class="text-sm text-gray-600 font-medium">National Awards</div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 text-center hover-lift">
+                <div class="text-3xl font-bold text-gradient-blue mb-2">100%</div>
+                <div class="text-sm text-gray-600 font-medium">Client Satisfaction</div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-col md:flex-row gap-4 items-center">
+            <a href="#case-studies" class="px-8 py-4 btn-gradient-blue rounded-2xl font-medium shadow-lg hover-lift flex items-center gap-3 font-heading text-base">
+                <i data-lucide="folder-open" class="w-5 h-5"></i> View Case Studies
+            </a>
+            <a href="#contact" class="px-8 py-4 glass-panel rounded-2xl font-medium hover:bg-white hover:text-blue-700 transition shadow-sm flex items-center gap-3 font-heading text-base hover-lift">
+                <i data-lucide="calendar" class="w-5 h-5"></i> Free Consultation
+            </a>
+        </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="py-16 px-6 max-w-6xl mx-auto mb-12 scroll-mt-24">
+        <div class="glass-panel rounded-3xl p-10 relative overflow-hidden">
+            <div class="absolute -right-32 -top-32 w-80 h-80 bg-gradient-to-br from-blue-100 to-amber-50 rounded-full blur-[100px] opacity-60"></div>
+            
+            <div class="flex flex-col lg:flex-row gap-10 relative z-10">
+                <div class="lg:w-1/2">
+                    <h2 class="font-display text-3xl md:text-4xl mb-6">
+                        <span class="text-gradient-blue">About Me</span>
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed text-base mb-8">
+                        I’m Basyair, a digital enthusiast who blends creativity with strategy. I create content that is not only visually engaging but also rooted in audience understanding and marketing objectives. As a strategic business thinker with marketing and digital insight, I see content as more than visuals. It is a tool to build connection, trust, and sustainable growth. Every project I work on carries intention to engage, communicate value, and create meaningful impact.
+                    </p>
+                    
+                    <!-- Education Badge -->
+                    <div class="glass-card rounded-2xl p-6 mb-8">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="bg-gradient-to-br from-[#1E3A8A] to-[#3B82F6] p-3 rounded-xl">
+                                <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-gray-800 text-base">Education</h4>
+                                <p class="text-gray-700 font-semibold text-sm">S1 Digital Business</p>
+                                <p class="text-sm text-gray-500">Universitas Cakrawala • 2024 - Present</p>
+                                <div class="mt-3">
+                                    <span class="bg-gradient-to-r from-green-100 to-green-50 text-green-800 text-xs font-semibold px-4 py-2 rounded-full">GPA: 3.93</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-500">Focus: Market Research, Consumer Behavior, Strategic Planning</p>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2">
+                    <h3 class="font-heading font-bold text-xl mb-8 flex items-center gap-3">
+                        <div class="bg-gradient-to-br from-[#1E3A8A] to-[#3B82F6] p-2 rounded-lg">
+                            <i data-lucide="target" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-gradient-blue">Core Competencies</span>
+                    </h3>
+                    
+                    <div class="space-y-6 mb-10">
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-3 rounded-lg">
+                                    <i data-lucide="chart-line" class="w-5 h-5 text-gradient-blue"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800 text-base">Market Research</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Consumer behavior analysis, competitive landscape mapping, data-driven insights</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-gradient-to-br from-amber-50 to-amber-100 p-3 rounded-lg">
+                                    <i data-lucide="lightbulb" class="w-5 h-5 text-[#D97706]"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800 text-base">Strategy Planning</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Marketing strategy development, campaign planning, performance optimization</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-gradient-to-br from-teal-50 to-teal-100 p-3 rounded-lg">
+                                    <i data-lucide="users" class="w-5 h-5 text-teal-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800 text-base">Consumer Analysis</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Customer journey mapping, persona development, needs assessment</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-blue-50 to-blue-100/50 border-l-4 border-blue-500 p-5 rounded-r-xl">
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            "Data-driven strategies that create measurable business impact. Every decision should be backed by research, not just intuition."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOLS SECTION -->
+    <section id="tools" class="py-16 px-6 max-w-6xl mx-auto mb-12 scroll-mt-24">
+        <div class="flex items-center gap-4 mb-10">
+            <div class="btn-gradient-blue p-3 rounded-xl">
+                <i data-lucide="tool" class="w-6 h-6 text-white"></i>
+            </div>
+            <h2 class="font-display text-3xl">
+                <span class="text-gradient-blue">Tools & Technologies</span>
+            </h2>
+            <div class="h-px bg-gradient-to-r from-blue-200 to-transparent flex-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Figma -->
+            <div class="glass-card rounded-2xl p-7 hover-lift">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="flex items-center gap-5">
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 w-14 h-14 rounded-xl flex items-center justify-center shadow-sm">
+                             <img src="8457509975922_1d7ecb565808f554a273_512.png" alt="Figma" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-gray-800 text-lg">Figma</h3>
+                            <p class="text-sm text-gray-500">Design & Prototyping</p>
+                        </div>
+                    </div>
+                    <span class="px-4 py-1.5 btn-gradient-blue text-white rounded-full text-xs font-semibold">Advanced</span>
+                </div>
+                <p class="text-sm text-gray-600 mb-5">Used for UI/UX design, prototyping, and creating design systems for various projects.</p>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" style="width: 90%;"></div>
+                </div>
+            </div>
+
+            <!-- Google Suite -->
+            <div class="glass-card rounded-2xl p-7 hover-lift">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="flex items-center gap-5">
+                        <div class="bg-gradient-to-br from-red-50 to-red-100 w-14 h-14 rounded-xl flex items-center justify-center shadow-sm">
+                            <img src="google.png" alt="Google" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-gray-800 text-lg">Google Suite</h3>
+                            <p class="text-sm text-gray-500">Productivity & Collaboration</p>
+                        </div>
+                    </div>
+                    <span class="px-4 py-1.5 btn-gradient-blue text-white rounded-full text-xs font-semibold">Advanced</span>
+                </div>
+                <p class="text-sm text-gray-600 mb-5">Extensive use of Google Sheets for data analysis and Slides for presentations.</p>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" style="width: 95%;"></div>
+                </div>
+            </div>
+
+            <!-- Microsoft Office -->
+            <div class="glass-card rounded-2xl p-7 hover-lift">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="flex items-center gap-5">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 w-14 h-14 rounded-xl flex items-center justify-center shadow-sm">
+                             <img src="microsoft office.png" alt="MIcrosoft" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-gray-800 text-lg">Microsoft Office</h3>
+                            <p class="text-sm text-gray-500">Document & Data Analysis</p>
+                        </div>
+                    </div>
+                    <span class="px-4 py-1.5 btn-gradient-blue text-white rounded-full text-xs font-semibold">Advanced</span>
+                </div>
+                <p class="text-sm text-gray-600 mb-5">Proficient in Excel for data analysis, Word for documentation, and PowerPoint.</p>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" style="width: 88%;"></div>
+                </div>
+            </div>
+
+            <!-- Canva -->
+            <div class="glass-card rounded-2xl p-7 hover-lift">
+                <div class="flex items-start justify-between mb-5">
+                    <div class="flex items-center gap-5">
+                        <div class="bg-gradient-to-br from-pink-50 to-pink-100 w-14 h-14 rounded-xl flex items-center justify-center shadow-sm">
+                             <img src="Canva.png" alt="Canva" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-gray-800 text-lg">Canva</h3>
+                            <p class="text-sm text-gray-500">Graphic Design</p>
+                        </div>
+                    </div>
+                    <span class="px-4 py-1.5 btn-gradient-blue text-white rounded-full text-xs font-semibold">Advanced</span>
+                </div>
+                <p class="text-sm text-gray-600 mb-5">Creating marketing materials, social media graphics, and presentation visuals.</p>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" style="width: 85%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDIES SECTION -->
+    <section id="case-studies" class="py-16 px-6 max-w-7xl mx-auto scroll-mt-24">
+        <div class="flex items-center gap-4 mb-10">
+            <div class="btn-gradient-blue p-3 rounded-xl">
+                <i data-lucide="folder-open" class="w-6 h-6 text-white"></i>
+            </div>
+            <h2 class="font-display text-3xl">
+                <span class="text-gradient-blue">Case Studies</span>
+            </h2>
+            <div class="h-px bg-gradient-to-r from-blue-200 to-transparent flex-1"></div>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap gap-3 mb-10">
+            <button class="px-5 py-2.5 btn-gradient-blue rounded-xl text-sm font-medium hover-lift" onclick="filterCases('all')">
+                All Projects
+            </button>
+            <button class="px-5 py-2.5 glass-panel rounded-xl text-sm font-medium hover:bg-white hover:text-blue-700 transition hover-lift" onclick="filterCases('strategy')">
+                Marketing Strategy
+            </button>
+            <button class="px-5 py-2.5 glass-panel rounded-xl text-sm font-medium hover:bg-white hover:text-blue-700 transition hover-lift" onclick="filterCases('research')">
+                Consumer Research
+            </button>
+            <button class="px-5 py-2.5 glass-panel rounded-xl text-sm font-medium hover:bg-white hover:text-blue-700 transition hover-lift" onclick="filterCases('startup')">
+                Startup Development
+            </button>
+        </div>
+
+        <!-- Case Studies Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="case-studies-grid">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & AWARDS SECTION (Dengan Gambar) -->
+    <section id="achievements" class="py-16 px-6 max-w-7xl mx-auto scroll-mt-24">
+        <div class="flex items-center gap-4 mb-10">
+            <div class="bg-gradient-to-br from-[#D97706] to-[#F59E0B] p-3 rounded-xl">
+                <i data-lucide="trophy" class="w-6 h-6 text-white"></i>
+            </div>
+            <h2 class="font-display text-3xl">
+                <span class="text-gradient-blue">Achievements & Awards</span>
+            </h2>
+            <div class="h-px bg-gradient-to-r from-amber-200 to-transparent flex-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Sevenpreneur -->
+            <div class="glass-card rounded-2xl p-4 hover:bg-white/70 transition group hover-lift">
+                <div class="h-40 w-full bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl mb-3 overflow-hidden relative border border-blue-100">
+                    <!-- Gambar atau logo Sevenpreneur -->
+                    <img src="sevenpreneur.jpeg" alt="Sevenpreneur Logo" class="w-full h-full object-contain">
+                    <div class="absolute top-2 right-2 bg-white/90 px-2 py-1 rounded text-[10px] font-bold font-mono text-slate-600 shadow-sm">July 2025</div>
+                </div>
+                <h3 class="font-heading font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="text-gradient-blue">Sevenpreneur Business Plan Competition</span>
+                </h3>
+                <p class="text-xs text-slate-500">Sevenpreneur</p>
+                <div class="mt-3">
+                    <span class="px-3 py-1 bg-gradient-to-r from-blue-100 to-blue-50 text-blue-700 rounded-full text-xs font-medium">🏆 Top 10 Finalist</span>
+                </div>
+            </div>
+            
+            <!-- Techtonic 2.0 -->
+            <div class="glass-card rounded-2xl p-4 hover:bg-white/70 transition group hover-lift">
+                <div class="h-40 w-full bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl mb-3 overflow-hidden relative border border-amber-100">
+                    <!-- Gambar atau logo Techtonic -->
+                    <img src="tecnoic.jpeg" alt="Techtonic Logo" class="w-full h-full object-contain">
+                    <div class="absolute top-2 right-2 bg-white/90 px-2 py-1 rounded text-[10px] font-bold font-mono text-slate-600 shadow-sm">Nov 2025</div>
+                </div>
+                <h3 class="font-heading font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="text-gradient-gold">Techtonic 2.0 Business Plan Competition</span>
+                </h3>
+                <p class="text-xs text-slate-500">Universitas Indonesia</p>
+                <div class="mt-3">
+                    <span class="px-3 py-1 bg-gradient-to-r from-amber-100 to-amber-50 text-amber-700 rounded-full text-xs font-medium">🏆 Top 10 Finalist</span>
+                </div>
+            </div>
+
+            <!-- Makarapreneur -->
+            <div class="glass-card rounded-2xl p-4 hover:bg-white/70 transition group hover-lift">
+                <div class="h-40 w-full bg-gradient-to-br from-green-50 to-green-100 rounded-xl mb-3 overflow-hidden relative border border-green-100">
+                    <!-- Gambar atau logo Makarapreneur -->
+                    <img src="makara.jpeg" alt="Makarapreneur Logo" class="w-full h-full object-contain">
+                    <div class="absolute top-2 right-2 bg-white/90 px-2 py-1 rounded text-[10px] font-bold font-mono text-slate-600 shadow-sm">May 2025</div>
+                </div>
+                <h3 class="font-heading font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="text-gradient-blue">Makarapreneur Business Plan Competition</span>
+                </h3>
+                <p class="text-xs text-slate-500">Universitas Indonesia</p>
+                <div class="mt-3">
+                    <span class="px-3 py-1 bg-gradient-to-r from-green-100 to-green-50 text-green-700 rounded-full text-xs font-medium">🏆 Top 10 Finalist</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS & TRAINING SECTION (Dengan Gambar) -->
+    <section id="certificates" class="py-16 px-6 max-w-7xl mx-auto scroll-mt-24">
+        <div class="flex items-center gap-4 mb-10">
+            <div class="btn-gradient-blue p-3 rounded-xl">
+                <i data-lucide="certificate" class="w-6 h-6 text-white"></i>
+            </div>
+            <h2 class="font-display text-3xl">
+                <span class="text-gradient-blue">Certifications & Training</span>
+            </h2>
+            <div class="h-px bg-gradient-to-r from-blue-200 to-transparent flex-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- 26th Indonesia Accounting Fair -->
+            <div class="glass-card rounded-2xl p-4 hover:bg-white/70 transition group hover-lift">
+                <div class="h-40 w-full bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl mb-3 overflow-hidden relative border border-blue-100">
+                    <!-- Logo Universitas Indonesia -->
+                    <img src="BCC.jpeg" alt="UI Logo" class="w-full h-full object-contain">
+                    <div class="absolute top-2 right-2 bg-white/90 px-2 py-1 rounded text-[10px] font-bold font-mono text-slate-600 shadow-sm">2025</div>
+                </div>
+                <h3 class="font-heading font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="text-gradient-blue">26th Indonesia Accounting Fair Business Case Competition</span>
+                </h3>
+                <p class="text-xs text-slate-500">Faculty of Economics and Business, Universitas Indonesia</p>
+                <div class="mt-3">
+                    <span class="px-3 py-1 bg-gradient-to-r from-blue-100 to-blue-50 text-blue-700 rounded-full text-xs font-medium">Preliminary Round Participant</span>
+                </div>
+            </div>
+            
+            <!-- Stock Trading Competition -->
+            <div class="glass-card rounded-2xl p-4 hover:bg-white/70 transition group hover-lift">
+                <div class="h-40 w-full bg-gradient-to-br from-green-50 to-green-100 rounded-xl mb-3 overflow-hidden relative border border-green-100">
+                    <!-- Logo Capital Market -->
+                    <img src="pkm stan.jpeg" alt="Capital Market" class="w-full h-full object-contain">
+                    <div class="absolute top-2 right-2 bg-white/90 px-2 py-1 rounded text-[10px] font-bold font-mono text-slate-600 shadow-sm">Feb 2025</div>
+                </div>
+                <h3 class="font-heading font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="text-gradient-blue">Stock Trading Competition</span>
+                </h3>
+                <p class="text-xs text-slate-500">Kelompok Studi Pasar Modal PKN STAN</p>
+                <div class="mt-3">
+                    <span class="px-3 py-1 bg-gradient-to-r from-green-100 to-green-50 text-green-700 rounded-full text-xs font-medium">Participant</span>
+                </div>
+            </div>
+
+            <!-- Stocklab Competition -->
+            <div class="glass-card rounded-2xl p-4 hover:bg-white/70 transition group hover-lift">
+                <div class="h-40 w-full bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl mb-3 overflow-hidden relative border border-purple-100">
+                    <!-- Logo Universitas Pancasila -->
+                    <img src="Kindvestor.jpeg" alt="UP Logo" class="w-full h-full object-contain">
+                    <div class="absolute top-2 right-2 bg-white/90 px-2 py-1 rounded text-[10px] font-bold font-mono text-slate-600 shadow-sm">Jun 2025</div>
+                </div>
+                <h3 class="font-heading font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="text-gradient-blue">Stocklab Competition - Capital Market Challenge</span>
+                </h3>
+                <p class="text-xs text-slate-500">FEB Universitas Pancasila</p>
+                <div class="mt-3">
+                    <span class="px-3 py-1 bg-gradient-to-r from-purple-100 to-purple-50 text-purple-700 rounded-full text-xs font-medium">Participant</span>
+                </div>
+            </div>
+
+            <!-- Pengantar Sekolah Pasar Modal -->
+            <div class="glass-card rounded-2xl p-4 hover:bg-white/70 transition group hover-lift">
+                <div class="h-40 w-full bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl mb-3 overflow-hidden relative border border-amber-100">
+                    <!-- Logo BEI -->
+                    <img src="KB valbury.jpeg" alt="BEI Logo" class="w-full h-full object-contain">
+                    <div class="absolute top-2 right-2 bg-white/90 px-2 py-1 rounded text-[10px] font-bold font-mono text-slate-600 shadow-sm">Nov 2024</div>
+                </div>
+                <h3 class="font-heading font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="text-gradient-gold">Pengantar Sekolah Pasar Modal</span>
+                </h3>
+                <p class="text-xs text-slate-500">Bursa Efek Indonesia & KB Valbury</p>
+                <div class="mt-3">
+                    <span class="px-3 py-1 bg-gradient-to-r from-amber-100 to-amber-50 text-amber-700 rounded-full text-xs font-medium">Certificate of Completion</span>
+                </div>
+            </div>
+
+            <!-- 6th Indonesian Fintech Summit -->
+            <div class="glass-card rounded-2xl p-4 hover:bg-white/70 transition group hover-lift">
+                <div class="h-40 w-full bg-gradient-to-br from-teal-50 to-teal-100 rounded-xl mb-3 overflow-hidden relative border border-teal-100">
+                    <!-- Logo Fintech -->
+                    <img src="fintech.jpeg" alt="Fintech" class="w-full h-full object-contain">
+                    <div class="absolute top-2 right-2 bg-white/90 px-2 py-1 rounded text-[10px] font-bold font-mono text-slate-600 shadow-sm">Nov 2024</div>
+                </div>
+                <h3 class="font-heading font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="text-gradient-gold">6th Indonesian Fintech Summit</span>
+                </h3>
+                <p class="text-xs text-slate-500">AFTECH Indonesia</p>
+                <div class="mt-3">
+                    <span class="px-3 py-1 bg-gradient-to-r from-teal-100 to-teal-50 text-teal-700 rounded-full text-xs font-medium">Participant</span>
+                </div>
+            </div>
+
+            <!-- Pelatihan Editing Video -->
+            <div class="glass-card rounded-2xl p-4 hover:bg-white/70 transition group hover-lift">
+                <div class="h-40 w-full bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl mb-3 overflow-hidden relative border border-pink-100">
+                    <!-- Logo Video Editing -->
+                    <img src="UNM .jpeg" alt="Video Editing" class="w-full h-full object-contain ">
+                    <div class="absolute top-2 right-2 bg-white/90 px-2 py-1 rounded text-[10px] font-bold font-mono text-slate-600 shadow-sm">Nov 2023</div>
+                </div>
+                <h3 class="font-heading font-bold text-lg mb-4 flex items-center gap-2">
+                    <span class="text-gradient-gold">Pelatihan Editing Video Kekinian</span>
+                </h3>
+                <p class="text-xs text-slate-500">Ceros Creative TEP UM</p>
+                <div class="mt-3">
+                    <span class="px-3 py-1 bg-gradient-to-r from-pink-100 to-pink-50 text-pink-700 rounded-full text-xs font-medium">Training Participant</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-16 px-4 mb-12 scroll-mt-24">
+        <div class="max-w-3xl mx-auto glass-card rounded-3xl p-10 text-center border-t-4 border-blue-500 relative overflow-hidden">
+            <div class="absolute -right-32 -top-32 w-80 h-80 bg-gradient-to-br from-blue-100 to-amber-50 rounded-full blur-[100px] opacity-40"></div>
+            
+            <h2 class="font-display text-2xl md:text-3xl font-semibold mb-6 relative z-10">
+                <span class="text-gradient-blue">Let's Work Together</span>
+            </h2>
+            <p class="text-gray-600 mb-8 text-base relative z-10">
+                I'm currently accepting <span class="font-medium text-gradient-blue">new projects</span> and <span class="font-medium text-gradient-blue">consultation opportunities</span>.
+                Let's discuss how we can work together to drive your business growth.
+            </p>
+            
+            <!-- Contact Info -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 text-left relative z-10">
+                <div class="glass-panel rounded-2xl p-6 hover-lift">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-3 rounded-xl">
+                            <i data-lucide="mail" class="w-5 h-5 text-gradient-blue"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-semibold text-gray-800">Email</h4>
+                            <a href="mailto:alieabin@gmail.com" class="text-gradient-blue hover:underline font-medium">alieabin@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-panel rounded-2xl p-6 hover-lift">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 p-3 rounded-xl">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-green-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-semibold text-gray-800">Location</h4>
+                            <p class="text-gray-600 font-medium">Jakarta Timur, Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex justify-center gap-4 mb-8 relative z-10">
+                <a href="https://www.linkedin.com/in/muhammadbasyairramadhan/" target="_blank" 
+                   class="p-4 glass-panel rounded-2xl hover:bg-blue-50 hover:text-blue-600 transition shadow-sm hover-lift">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </a>
+                <a href="https://www.instagram.com/mb.syair/" target="_blank" 
+                   class="p-4 glass-panel rounded-2xl hover:bg-pink-50 hover:text-pink-600 transition shadow-sm hover-lift">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+                <a href="mailto:alieabin@gmail.com" 
+                   class="p-4 glass-panel rounded-2xl hover:bg-blue-50 hover:text-blue-600 transition shadow-sm hover-lift">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <!-- Availability Badge -->
+            <div class="flex items-center justify-center gap-3 text-sm text-green-700 font-medium bg-gradient-to-r from-green-50 to-green-100 py-3 px-6 rounded-full inline-flex relative z-10 border border-green-200">
+                <div class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></div>
+                Currently accepting 2 new projects/month
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 text-center glass-panel border-t border-blue-100">
+        <p class="font-display text-lg mb-2"><span class="text-gradient-blue">Muhammad Basyair Ramadhan</span></p>
+        <p class="text-sm text-gray-600 mb-1">Data-Driven Marketing Strategist</p>
+        <p class="text-xs text-gray-500 mt-3 font-body">Universitas Cakrawala • Bachelor of Digital Business • © 2025</p>
+    </footer>
+
+    <!-- MODAL DETAIL -->
+    <div id="case-modal" class="fixed inset-0 z-[100] hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-gray-900/80 backdrop-blur-sm" onclick="closeModal()"></div>
+        
+        <div class="absolute inset-0 md:inset-4 md:rounded-3xl bg-white shadow-2xl overflow-hidden flex flex-col md:flex-row transform scale-95 transition-transform duration-300" id="modal-panel">
+            
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-50 p-2 glass-panel rounded-xl hover:bg-gray-100 transition shadow-lg">
+                <i data-lucide="x" class="text-gray-800"></i>
+            </button>
+
+            <!-- LEFT SIDE: INFO -->
+            <div class="w-full md:w-2/5 bg-gradient-to-b from-blue-50 to-white border-r border-blue-100 flex flex-col h-full overflow-y-auto">
+                <div class="h-64 md:h-72 w-full bg-gradient-to-br from-blue-600 to-blue-400 relative overflow-hidden">
+                    <div class="w-full h-full flex items-center justify-center text-white">
+                        <i data-lucide="folder-open" class="w-24 h-24 opacity-90"></i>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-transparent to-transparent flex items-end p-6">
+                        <div class="text-white">
+                            <span id="m-type" class="text-sm font-heading bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-lg mb-3 inline-block">STRATEGY</span>
+                            <h2 id="m-title" class="text-2xl font-heading leading-tight text-white">Case Study</h2>
+                            <p id="m-subtitle" class="text-sm opacity-90 mt-1">Subtitle</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-8 flex-1">
+                    <h3 class="font-bold text-gradient-blue mb-4 font-heading text-lg">Project Overview</h3>
+                    <p id="m-desc" class="text-gray-600 text-sm leading-relaxed mb-8">Description...</p>
+                    
+                    <div class="mb-8">
+                        <h4 class="font-bold text-gradient-blue text-sm uppercase tracking-wider mb-4 font-heading">Key Metrics</h4>
+                        <div id="m-metrics" class="space-y-4"></div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-gradient-blue text-sm uppercase tracking-wider mb-4 font-heading">Tools Used</h4>
+                        <div id="m-tools" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: TABS & CONTENT -->
+            <div class="w-full md:w-3/5 h-full flex flex-col bg-white">
+                <div class="flex border-b border-gray-200 overflow-x-auto hide-scroll bg-white z-10 sticky top-0" id="m-tabs-nav"></div>
+                <div id="m-content-area" class="flex-1 bg-gray-50 relative overflow-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA LENGKAP CASE STUDIES DENGAN GAMBAR BASE64 ---
+        const caseStudies = [
+            {
+                id: 'organik',
+                title: "Organik Klub",
+                subtitle: "Organic Food Brand Awareness Campaign",
+                desc: "30-day content strategy + influencer collaboration + customer journey optimization using 5W+1H framework.",
+                type: "MARKETING STRATEGY",
+                category: "strategy",
+                duration: "30 Days",
+                metrics: [
+                    { label: "Brand Awareness", value: "+40%" },
+                    { label: "Engagement Rate", value: "+28%" },
+                    { label: "Sales Conversion", value: "+15%" }
+                ],
+                tools: ["Figma", "Canva", "Google Analytics", "Microsoft Excel", "Google Suite"],
+                challenge: "Low brand awareness (12% target market), inconsistent social media presence, declining engagement rate.",
+                solution: "30-day content strategy + influencer collaboration + customer journey optimization using 5W+1H framework.",
+                content: {
+                    overview: {
+                        type: "text",
+                        content: "Re-design platform jual beli sayur organik dengan fokus meningkatkan user experience dan conversion rate."
+                    },
+                    strategy: {
+                        type: "text",
+                        content: "Mengembangkan design system yang konsisten untuk memastikan brand identity yang kuat dan user experience yang optimal."
+                    },
+                    results: {
+                        type: "text",
+                        content: "+40% Brand Awareness, +28% Engagement Rate, +15% Sales Conversion, Reduced bounce rate by 22%"
+                    }
+                },
+                gallery: [
+                    {
+                        url: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAKAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//Z",
+                        title: "Slide 1: Project Overview",
+                        description: "Basayir Ramadhan - Data-Driven Marketing Strategist"
+                    },
+                    {
+                        url: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAKAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//Z",
+                        title: "Slide 2: Tools & Technologies",
+                        description: "Figma, Microsoft Office, Google Suite, Canva"
+                    },
+                    {
+                        url: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAKAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//Z",
+                        title: "Slide 3: Achievements & Awards",
+                        description: "Sevenpreneur, Techtonic 2.0, Makarapreneur"
+                    }
+                ]
+            },
+            {
+                id: 'tokopedia',
+                title: "Tokopedia",
+                subtitle: "Consumer Behavior Research & Strategy",
+                desc: "In-depth interviews with 5 user segments + customer journey mapping + competitive analysis.",
+                type: "CONSUMER RESEARCH",
+                category: "research",
+                duration: "3 Weeks",
+                metrics: [
+                    { label: "User Segments", value: "5" },
+                    { label: "Strategy Points", value: "10+" },
+                    { label: "Recommend Rate", value: "90.2%" }
+                ],
+                tools: ["Google Forms", "Microsoft Excel", "Google Sheets", "Canva", "Google Slides"],
+                challenge: "Understanding user decision-making process and improving customer loyalty in competitive e-commerce market.",
+                solution: "In-depth interviews with 5 user segments + customer journey mapping + competitive analysis.",
+                content: {
+                    overview: {
+                        type: "text",
+                        content: "Comprehensive research to understand user decision-making process in Indonesia's leading e-commerce platform."
+                    },
+                    methodology: {
+                        type: "text",
+                        content: "In-depth interviews with 50+ users, 5 distinct user segments identified, competitive analysis with 3 major competitors, customer journey mapping for each segment."
+                    },
+                    findings: {
+                        type: "text",
+                        content: "90.2% Recommendation Rate, Price sensitivity highest among bargain hunters, Mobile app usage dominates (85% of sessions), Social proof heavily influences decisions."
+                    }
+                },
+                gallery: [
+                    {
+                        url: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAKAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//Z",
+                        title: "Slide 1: Research Objectives",
+                        description: "Goals and scope of consumer behavior study"
+                    },
+                    {
+                        url: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAKAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//Z",
+                        title: "Slide 2: Methodology",
+                        description: "Research approach and data collection methods"
+                    }
+                ]
+            },
+            {
+                id: 'ruansa',
+                title: "Ruansa Startup",
+                subtitle: "Productivity Space Platform MVP",
+                desc: "Platform development with live seat tracking, booking system, and cafe facility information.",
+                type: "STARTUP DEVELOPMENT",
+                category: "startup",
+                duration: "4 Months",
+                metrics: [
+                    { label: "User Interest", value: "80%" },
+                    { label: "Cafe Interest", value: "60%" },
+                    { label: "Projected Revenue", value: "Rp60M" }
+                ],
+                tools: ["Figma", "Microsoft PowerPoint", "Google Sheets", "Canva", "Microsoft Word"],
+                challenge: "Students and professionals struggling to find productive workspaces in cafes with real-time availability.",
+                solution: "Platform development with live seat tracking, booking system, and cafe facility information.",
+                content: {
+                    overview: {
+                        type: "text",
+                        content: "Platform for finding and booking productive workspaces in cafes with real-time availability tracking."
+                    },
+                    solution: {
+                        type: "text",
+                        content: "Real-time seat availability tracking, Booking system with time slots, Cafe facility information (WiFi, outlets, noise level), User reviews and ratings, Partnership program for cafes."
+                    },
+                    business: {
+                        type: "text",
+                        content: "Commission-based (15% per booking), Subscription for cafes (basic/premium plans), Premium features for users, Partnership with co-working spaces."
+                    }
+                },
+                gallery: [
+                    {
+                        url: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAKAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//Z",
+                        title: "Slide 1: Problem Statement",
+                        description: "Identifying the market gap and user pain points"
+                    },
+                    {
+                        url: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAKAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//Z",
+                        title: "Slide 2: Solution Overview",
+                        description: "Platform features and value proposition"
+                    }
+                ]
+            }
+        ];
+
+        // --- GLOBAL VARIABLES ---
+        let currentCase = null;
+        let gallerySlider = null;
+        let scrollThrottleTimer = null;
+
+        // --- MOBILE MENU ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function handleMobileNavClick(section) {
+            closeMobileMenu();
+            setActiveNav(section);
+            
+            const targetElement = document.getElementById(section);
+            if (targetElement) {
+                const navbarHeight = document.querySelector('nav').offsetHeight;
+                window.scrollTo({
+                    top: targetElement.offsetTop - navbarHeight - 20,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.add('hidden');
+        }
+
+        // --- SMOOTH SCROLL ---
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const navbarHeight = document.querySelector('nav').offsetHeight;
+                        window.scrollTo({
+                            top: targetElement.offsetTop - navbarHeight - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                    
+                    const section = targetId.substring(1);
+                    setActiveNav(section);
+                });
+            });
+        }
+
+        // --- ACTIVE NAV ---
+        function setActiveNav(section) {
+            document.querySelectorAll('.navbar-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.nav === section) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function updateActiveNav() {
+            if (scrollThrottleTimer) return;
+            
+            scrollThrottleTimer = setTimeout(() => {
+                const sections = document.querySelectorAll('section[id]');
+                const navbarHeight = document.querySelector('nav').offsetHeight;
+                
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - navbarHeight - 100;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                if (currentSection) {
+                    setActiveNav(currentSection);
+                }
+                
+                scrollThrottleTimer = null;
+            }, 100);
+        }
+
+        // --- GALLERY SLIDER ---
+        class GallerySlider {
+            constructor(containerId, images) {
+                this.container = document.getElementById(containerId);
+                this.images = images;
+                this.currentIndex = 0;
+                this.touchStartX = 0;
+                this.isAnimating = false;
+                this.init();
+            }
+
+            init() {
+                this.render();
+                this.attachEvents();
+            }
+
+            render() {
+                this.container.innerHTML = `
+                    <div class="gallery-slider">
+                        <div class="slides-container" id="slides-container-${this.container.id}">
+                            ${this.images.map((img, index) => `
+                                <div class="slide">
+                                    <div class="slide-number">${index + 1}</div>
+                                    <img src="${img.url}" 
+                                         alt="${img.title}" 
+                                         class="slide-image" 
+                                         onclick="openLightbox('${img.url}', '${img.title}')"
+                                         loading="lazy">
+                                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white">
+                                        <p class="font-medium text-sm">${img.title}</p>
+                                        <p class="text-xs opacity-75 mt-1">${img.description}</p>
+                                        <p class="text-xs opacity-60 mt-2">Click to view full size</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="absolute top-1/2 left-4 right-4 transform -translate-y-1/2 flex justify-between">
+                            <button class="gallery-btn prev-btn glass-panel p-3 rounded-full hover:scale-110 transition" 
+                                    onclick="gallerySliderInstance.prevSlide()">
+                                <i data-lucide="chevron-left" class="w-5 h-5 text-blue-700"></i>
+                            </button>
+                            <button class="gallery-btn next-btn glass-panel p-3 rounded-full hover:scale-110 transition"
+                                    onclick="gallerySliderInstance.nextSlide()">
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-blue-700"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2">
+                            ${this.images.map((_, index) => `
+                                <div class="w-2 h-2 rounded-full cursor-pointer transition-all ${
+                                    index === this.currentIndex 
+                                    ? 'bg-blue-600 w-6' 
+                                    : 'bg-blue-200'
+                                }" 
+                                onclick="gallerySliderInstance.goToSlide(${index})"></div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                this.slidesContainer = document.getElementById(`slides-container-${this.container.id}`);
+                this.updateSlider();
+                lucide.createIcons();
+            }
+
+            attachEvents() {
+                this.slidesContainer.addEventListener('touchstart', (e) => {
+                    this.touchStartX = e.touches[0].clientX;
+                });
+
+                this.slidesContainer.addEventListener('touchend', (e) => {
+                    const touchEndX = e.changedTouches[0].clientX;
+                    this.handleSwipe(touchEndX);
+                });
+            }
+
+            nextSlide() {
+                if (this.isAnimating) return;
+                this.isAnimating = true;
+                
+                this.currentIndex = (this.currentIndex + 1) % this.images.length;
+                this.updateSlider();
+                
+                setTimeout(() => {
+                    this.isAnimating = false;
+                }, 500);
+            }
+
+            prevSlide() {
+                if (this.isAnimating) return;
+                this.isAnimating = true;
+                
+                this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+                this.updateSlider();
+                
+                setTimeout(() => {
+                    this.isAnimating = false;
+                }, 500);
+            }
+
+            goToSlide(index) {
+                if (this.isAnimating || index === this.currentIndex) return;
+                this.isAnimating = true;
+                
+                this.currentIndex = index;
+                this.updateSlider();
+                
+                setTimeout(() => {
+                    this.isAnimating = false;
+                }, 500);
+            }
+
+            handleSwipe(touchEndX) {
+                const threshold = 50;
+                const diff = this.touchStartX - touchEndX;
+
+                if (Math.abs(diff) > threshold) {
+                    if (diff > 0) {
+                        this.nextSlide();
+                    } else {
+                        this.prevSlide();
+                    }
+                }
+            }
+
+            updateSlider() {
+                this.slidesContainer.style.transform = `translateX(-${this.currentIndex * 100}%)`;
+                
+                const dots = this.container.querySelectorAll('.absolute.bottom-4 div');
+                dots.forEach((dot, index) => {
+                    if (index === this.currentIndex) {
+                        dot.className = 'w-6 h-2 rounded-full cursor-pointer transition-all bg-blue-600';
+                    } else {
+                        dot.className = 'w-2 h-2 rounded-full cursor-pointer transition-all bg-blue-200';
+                    }
+                });
+            }
+        }
+
+        // --- LIGHTBOX ---
+        function openLightbox(src, title = '') {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            
+            img.classList.remove('zoomed');
+            img.src = src;
+            img.alt = title;
+            
+            lb.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event) {
+            if (event) {
+                event.stopPropagation();
+                if (event.target.id !== 'lightbox' && !event.target.closest('button')) {
+                    return;
+                }
+            }
+            
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            
+            lb.classList.remove('active');
+            img.classList.remove('zoomed');
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleZoom(event) {
+            event.stopPropagation();
+            const img = document.getElementById('lightbox-img');
+            img.classList.toggle('zoomed');
+        }
+
+        // --- RENDER SEMUA DATA ---
+        function renderAllData() {
+            renderCaseStudies();
+        }
+
+        function renderCaseStudies(filter = 'all') {
+            const container = document.getElementById('case-studies-grid');
+            if (!container) return;
+            
+            const filteredCases = filter === 'all' 
+                ? caseStudies 
+                : caseStudies.filter(c => c.category === filter);
+            
+            container.innerHTML = filteredCases.map(c => `
+    <div class="glass-card rounded-2xl p-6 cursor-pointer flex flex-col group h-full hover-lift" onclick="openCaseModal('${c.id}')">
+        <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-5 bg-gradient-to-br from-blue-50 to-amber-50 border border-blue-100">
+            <!-- Gambar untuk setiap case study -->
+            <div class="w-full h-full flex items-center justify-center">
+                ${c.id === 'organik' ? `
+                    <img src="organik club.jpg" alt="${c.title}" class="w-full h-full object-cover">
+                ` : c.id === 'tokopedia' ? `
+                    <img src="Tokopedia.jpg" alt="${c.title}" class="w-full h-full object-cover">
+                ` : c.id === 'ruansa' ? `
+                    <img src="Ruansa.png" alt="${c.title}" class="w-full h-full object-cover">
+                ` : `
+                    <!-- Default icon jika tidak ada gambar -->
+                    <div class="w-20 h-20 flex items-center justify-center text-gradient-blue">
+                        <i data-lucide="folder-open" class="w-full h-full"></i>
+                    </div>
+                `}
+            </div>
+            <div class="absolute top-4 right-4 glass-panel px-3 py-1.5 rounded-full text-xs font-semibold text-blue-700">${c.duration}</div>
+        </div>
+        <div class="mt-auto">
+            <div class="text-xs font-semibold mb-2 uppercase font-heading text-gradient-blue">${c.subtitle}</div>
+            <h3 class="font-heading text-xl text-gray-800 leading-tight group-hover:text-blue-700 transition mb-4">${c.title}</h3>
+            <p class="text-sm text-gray-600 mb-5">${c.desc.substring(0, 100)}...</p>
+            <div class="flex flex-wrap gap-2">
+                ${c.metrics.slice(0, 2).map(m => `
+                    <span class="px-3 py-1.5 bg-gradient-to-r from-blue-50 to-blue-100 text-blue-700 rounded-lg text-xs font-semibold">${m.value} ${m.label}</span>
+                `).join('')}
+            </div>
+        </div>
+    </div>
+`).join('');
+            
+            lucide.createIcons();
+        }
+
+        // --- FILTER CASES ---
+        function filterCases(category) {
+            document.querySelectorAll('#case-studies button').forEach(btn => {
+                if (btn.textContent.includes('All Projects') && category === 'all') {
+                    btn.className = 'px-5 py-2.5 btn-gradient-blue rounded-xl text-sm font-medium hover-lift';
+                } else if (btn.textContent.toLowerCase().includes(category)) {
+                    btn.className = 'px-5 py-2.5 btn-gradient-blue rounded-xl text-sm font-medium hover-lift';
+                } else {
+                    btn.className = 'px-5 py-2.5 glass-panel rounded-xl text-sm font-medium hover:bg-white hover:text-blue-700 transition hover-lift';
+                }
+            });
+            
+            renderCaseStudies(category);
+        }
+
+        // --- MODAL FUNCTIONS ---
+        function openCaseModal(id) {
+            currentCase = caseStudies.find(c => c.id === id);
+            if (!currentCase) return;
+            
+            if (gallerySlider) {
+                gallerySlider = null;
+            }
+            
+            document.getElementById('m-title').textContent = currentCase.title;
+            document.getElementById('m-subtitle').textContent = currentCase.subtitle;
+            document.getElementById('m-type').textContent = currentCase.type;
+            document.getElementById('m-desc').textContent = currentCase.desc;
+            
+            const metricsContainer = document.getElementById('m-metrics');
+            metricsContainer.innerHTML = currentCase.metrics.map(m => `
+                <div class="flex justify-between items-center p-3 rounded-lg glass-panel">
+                    <span class="text-sm font-medium text-gray-700">${m.label}</span>
+                    <span class="text-xl font-bold text-gradient-blue">${m.value}</span>
+                </div>
+            `).join('');
+            
+            const toolsContainer = document.getElementById('m-tools');
+            toolsContainer.innerHTML = currentCase.tools.map(t => `
+                <span class="px-4 py-2 glass-panel rounded-xl text-sm font-medium text-gray-700">${t}</span>
+            `).join('');
+            
+            const tabsContainer = document.getElementById('m-tabs-nav');
+            const tabs = [
+                {key: 'challenge', label: 'Challenge', icon: 'alert-circle'},
+                {key: 'solution', label: 'Solution', icon: 'lightbulb'},
+                {key: 'overview', label: 'Overview', icon: 'file-text'},
+                {key: 'results', label: 'Results', icon: 'trending-up'},
+                {key: 'gallery', label: 'Presentation Slides', icon: 'image'}
+            ];
+            
+            let tabsHTML = '';
+            tabs.forEach(tab => {
+                if (currentCase[tab.key] || currentCase.content[tab.key] || (tab.key === 'gallery' && currentCase.gallery)) {
+                    tabsHTML += `
+                        <button onclick="renderCaseTab('${tab.key}')" 
+                                class="modal-tab flex items-center gap-2 px-6"
+                                id="btn-${tab.key}">
+                            <i data-lucide="${tab.icon}" class="w-4 h-4"></i>
+                            ${tab.label}
+                        </button>
+                    `;
+                }
+            });
+            tabsContainer.innerHTML = tabsHTML;
+            
+            const modal = document.getElementById('case-modal');
+            const panel = document.getElementById('modal-panel');
+            const contentArea = document.getElementById('m-content-area');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => { 
+                modal.classList.remove('opacity-0'); 
+                panel.classList.remove('scale-95'); 
+                panel.classList.add('scale-100'); 
+                
+                // Render gallery tab content
+                contentArea.innerHTML = `
+                    <div class="h-full overflow-y-auto">
+                        <div class="p-8">
+                            <h3 class="font-heading text-2xl mb-8 text-gradient-blue">Presentation Slides</h3>
+                            <p class="text-gray-600 mb-6 text-sm">Swipe or use arrows to navigate slides. Click on any slide to zoom in/out.</p>
+                            <div id="gallery-slider-container"></div>
+                        </div>
+                    </div>
+                `;
+                
+                // Initialize gallery slider
+                setTimeout(() => {
+                    gallerySlider = new GallerySlider('gallery-slider-container', currentCase.gallery);
+                    window.gallerySliderInstance = gallerySlider;
+                }, 100);
+            }, 10);
+            
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function renderCaseTab(key) {
+            document.querySelectorAll('.modal-tab').forEach(btn => { 
+                btn.classList.remove('active'); 
+            });
+            
+            const activeBtn = document.getElementById(`btn-${key}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+            
+            const container = document.getElementById('m-content-area');
+            
+            if (key === 'challenge') {
+                container.innerHTML = `
+                    <div class="p-8 h-full overflow-y-auto">
+                        <div class="max-w-3xl mx-auto">
+                            <h3 class="font-heading text-2xl mb-8 text-gradient-blue">The Challenge</h3>
+                            <div class="glass-panel rounded-2xl p-8 border-l-4 border-red-400">
+                                <p class="text-gray-700 text-base leading-relaxed">${currentCase.challenge}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (key === 'solution') {
+                container.innerHTML = `
+                    <div class="p-8 h-full overflow-y-auto">
+                        <div class="max-w-3xl mx-auto">
+                            <h3 class="font-heading text-2xl mb-8 text-gradient-blue">The Solution</h3>
+                            <div class="glass-panel rounded-2xl p-8 border-l-4 border-green-400">
+                                <p class="text-gray-700 text-base leading-relaxed">${currentCase.solution}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (key === 'gallery') {
+                container.innerHTML = `
+                    <div class="h-full overflow-y-auto">
+                        <div class="p-8">
+                            <h3 class="font-heading text-2xl mb-8 text-gradient-blue">Presentation Slides</h3>
+                            <p class="text-gray-600 mb-6 text-sm">Swipe or use arrows to navigate slides. Click on any slide to zoom in/out.</p>
+                            <div id="gallery-slider-container"></div>
+                        </div>
+                    </div>
+                `;
+                
+                setTimeout(() => {
+                    gallerySlider = new GallerySlider('gallery-slider-container', currentCase.gallery);
+                    window.gallerySliderInstance = gallerySlider;
+                }, 100);
+            } else {
+                const tabContent = currentCase.content[key];
+                if (tabContent) {
+                    container.innerHTML = `
+                        <div class="p-8 h-full overflow-y-auto">
+                            <div class="max-w-3xl mx-auto">
+                                <h3 class="font-heading text-2xl mb-8 text-gradient-blue">${key.charAt(0).toUpperCase() + key.slice(1)}</h3>
+                                <div class="glass-panel rounded-2xl p-8">
+                                    <p class="text-gray-700 text-base leading-relaxed">${tabContent.content || tabContent}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('case-modal');
+            const panel = document.getElementById('modal-panel');
+            
+            modal.classList.add('opacity-0');
+            panel.classList.remove('scale-100');
+            panel.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                
+                if (gallerySlider) {
+                    gallerySlider = null;
+                    window.gallerySliderInstance = null;
+                }
+            }, 300);
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initSmoothScrolling();
+            window.addEventListener('scroll', updateActiveNav);
+            
+            // Render semua data
+            renderAllData();
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                    closeModal();
+                }
+                
+                if (gallerySlider && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+                    e.preventDefault();
+                    if (e.key === 'ArrowLeft') {
+                        gallerySlider.prevSlide();
+                    } else if (e.key === 'ArrowRight') {
+                        gallerySlider.nextSlide();
+                    }
+                }
+            });
+            
+            document.getElementById('lightbox').addEventListener('click', (e) => {
+                if (e.target.id === 'lightbox') {
+                    closeLightbox(e);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
